@@ -529,12 +529,18 @@ def unique_justseen(iterable, key=None, with_count=False):
 
     >>> list(unique_justseen('AAAABBBCCD', with_count=True))
     [('A', 4), ('B', 3), ('C', 2), ('D', 1)]
+    >>> list(unique_justseen('AaaABb', str.lower, with_count=True))
+    [('A', 4), ('B', 2)]
 
     """
     groups = groupby(iterable, key)
     if with_count:
-        return ((k, sum(1 for _ in g)) for k, g in groups)
-    return map(itemgetter(0), groups)
+        return (
+            (first, 1 + sum(1 for _ in group))
+            for _, group in groups
+            for first in (next(group),)
+        )
+    return (next(group) for _, group in groups)
 
 
 def unique(iterable, key=None, reverse=False):
