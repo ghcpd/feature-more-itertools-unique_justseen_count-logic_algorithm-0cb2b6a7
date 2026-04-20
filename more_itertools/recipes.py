@@ -533,8 +533,12 @@ def unique_justseen(iterable, key=None, with_count=False):
     """
     groups = groupby(iterable, key)
     if with_count:
-        return ((k, sum(1 for _ in g)) for k, g in groups)
-    return map(itemgetter(0), groups)
+        return (
+            (items[0], len(items))
+            for k, g in groups
+            for items in [list(g)]
+        )
+    return map(next, map(itemgetter(1), groups))
 
 
 def unique(iterable, key=None, reverse=False):
