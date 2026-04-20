@@ -1,0 +1,303 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `99994c41-d466-4965-a897-968e81158595`  
+> - **Started:** 4/20/2026, 7:24:09 AM  
+> - **Duration:** 1m 3s  
+> - **Exported:** 4/20/2026, 7:25:12 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_7113da44.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_7113da44.txt.**
+
+/tmp/prompt_7113da44.txt
+
+<details>
+<summary>53 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: more-itertools/more-itertools
+7. - Local repo: /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo  (read & edit files here)
+8. - Docker container: bugbash-9305a53e  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## unique_justseen returns lowercased values instead of originals after latest update
+12. 
+13. Hi, I just updated to the latest version of more-itertools and I'm getting really weird behavior with `unique_justseen`. When I use it with a case-insensitive comparison, the output comes back all lowercase instead of preserving the original casing of the input.
+14. 
+15. For example, I have a list of mixed-case strings like `['Alpha', 'alpha', 'BETA', 'beta', 'Gamma']` and I want to remove consecutive case-insensitive duplicates. Before the update, I'd get back the first occurrence with its original casing — like `['Alpha', 'BETA', 'Gamma']`. Now I'm getting back `['alpha', 'beta', 'gamma']` which is completely wrong for my use case.
+16. 
+17. This is breaking my data pipeline because downstream code expects the original strings (we use them as display names and dictionary keys). The whole thing worked perfectly on the previous version.
+18. 
+19. I'm running Python 3.12 on Ubuntu 22.04. I tried reinstalling from scratch thinking maybe it was a caching issue or something with my virtual environment, but same result.
+20. 
+21. It only seems to happen when I pass a comparison function — without one, everything works fine. So plain deduplication still works, just not case-insensitive (or any custom comparison really).
+22. 
+23. I wonder if maybe something changed in how Python's itertools handles grouping under the hood? Or maybe a dependency got updated that changed some behavior? Not sure what could cause this.
+24. 
+25. This is kind of a showstopper for us since we rely heavily on deduplication with custom comparisons throughout our codebase. Would really appreciate a fix!
+26. 
+27. ## Setup (if needed)
+28. ```bash
+29. docker exec bugbash-9305a53e bash -c "cd /repo && pip install -e ."
+30. ```
+31. 
+32. ## Testing
+33. Files are bind-mounted — edits in /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo are immediately visible
+34. in the container. No sync step is needed.
+35. ```bash
+36. docker exec bugbash-9305a53e bash -c "cd /repo && python3 -m pytest tests/test_more.py::ClassifyUniqueTests::test_vs_unique_justseen_key tests/test_recipes.py::UniqueJustseenTests::test_custom_key tests/test_recipes.py::UniqueTests::test_key tests/test_recipes.py::UniqueTests::test_reverse -xvs"
+37. ```
+38. 
+39. ## Workflow
+40. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo.
+41.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+42. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+43. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo.
+44. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+45.    docker exec bugbash-9305a53e bash -c "cd /repo && python3 -m pytest tests/test_more.py::ClassifyUniqueTests::test_vs_unique_justseen_key tests/test_recipes.py::UniqueJustseenTests::test_custom_key tests/test_recipes.py::UniqueTests::test_key tests/test_recipes.py::UniqueTests::test_reverse -xvs"
+46. 5. **Iterate** until all tests pass.
+47. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo && git diff` to output the final patch.
+48. 
+49. IMPORTANT:
+50. - Only modify files necessary to fix the bug.
+51. - Do NOT refactor or change unrelated code.
+52. - Ensure ALL existing tests still pass.
+53.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools**
+
+"unique_justseen" (/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools)
+
+```
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.pyi
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/more.py
+```
+
+
+---
+
+<sub>⏱️ 15s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py**
+
+"unique_justseen" (/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py)
+
+<details>
+<summary>61 matches</summary>
+
+```
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py:98:    'unique_justseen',
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-99-]
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-100-
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-101-_marker = object()
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-102-
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-103-
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-104-# heapq max-heap functions are available for Python 3.14+
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-105-try:
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-106-    from heapq import heappush_max, heappushpop_max
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-107-except ImportError:  # pragma: no cover
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-108-    _max_heap_available = False
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-109-else:  # pragma: no cover
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-110-    _max_heap_available = True
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-111-
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-112-
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-113-def take(n, iterable):
+--
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py:519:def unique_justseen(iterable, key=None, with_count=False):
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-520-    """Yields elements in order, ignoring serial duplicates
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-521-
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py:522:    >>> list(unique_justseen('AAAABBBCCDAABBB'))
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-523-    ['A', 'B', 'C', 'D', 'A', 'B']
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py:524:    >>> list(unique_justseen('ABBCcAD', str.lower))
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-525-    ['A', 'B', 'C', 'A', 'D']
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-526-
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-527-    If *with_count* is ``True``, yields ``(element, count)`` pairs where
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-528-    *count* is the number of consecutive duplicates:
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-529-
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py:530:    >>> list(unique_justseen('AAAABBBCCD', with_count=True))
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-531-    [('A', 4), ('B', 3), ('C', 2), ('D', 1)]
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-532-
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-533-    """
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-534-    groups = groupby(iterable, key)
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-535-    if with_count:
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-536-        return ((k, sum(1 for _ in g)) for k, g in groups)
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-537-    return map(itemgetter(0), groups)
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-538-
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-539-
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-540-def unique(iterable, key=None, reverse=False):
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-541-    """Yields unique elements in sorted order.
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-542-
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-543-    >>> list(unique([[1, 2], [3, 4], [1, 2]]))
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-544-    [[1, 2], [3, 4]]
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-545-
+--
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py:557:    return unique_justseen(sequenced, key=key)
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-558-
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-559-
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-560-def iter_except(function, exception, first=None):
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-561-    """Yields results from a function repeatedly until an exception is raised.
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-562-
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-563-    Converts a call-until-exception interface to an iterator interface.
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-564-    Like ``iter(function, sentinel)``, but uses an exception instead of a sentinel
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-565-    to end the loop.
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-566-
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-567-        >>> l = [0, 1, 2]
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-568-        >>> list(iter_except(l.pop, IndexError))
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-569-        [2, 1, 0]
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-570-
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-571-    Multiple exceptions can be specified as a stopping condition:
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py-572-
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 47s</sub>
+
+### 💬 Copilot
+
+I can see the bug. In `unique_justseen`:
+- Line 537: `map(itemgetter(0), groups)` returns `k` (the key value), not the original element
+- Line 536: `(k, ...)` also yields the key value instead of the original element
+
+When `key=str.lower`, `k` is lowercase, not the original. The fix is to get the first element from the group iterator instead.
+
+---
+
+<sub>⏱️ 47s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py.**
+
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py
+
+```
+File /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo/more_itertools/recipes.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 53s</sub>
+
+### ✅ `bash`
+
+**Run specified tests**
+
+$ docker exec bugbash-9305a53e bash -c "cd /repo && python3 -m pytest tests/test_more.py::ClassifyUniqueTests::test_vs_unique_justseen_key tests/test_recipes.py::UniqueJustseenTests::test_custom_key tests/test_recipes.py::UniqueTests::test_key tests/test_recipes.py::UniqueTests::test_reverse -xvs" 2>&1
+
+<details>
+<summary>12 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 4 items
+
+tests/test_more.py::ClassifyUniqueTests::test_vs_unique_justseen_key PASSED
+tests/test_recipes.py::UniqueJustseenTests::test_custom_key PASSED
+tests/test_recipes.py::UniqueTests::test_key PASSED
+tests/test_recipes.py::UniqueTests::test_reverse PASSED
+
+============================== 4 passed in 0.26s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 57s</sub>
+
+### 💬 Copilot
+
+All 4 tests pass. Let me show the final patch:
+
+---
+
+<sub>⏱️ 57s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_claude-sonnet-4.6_52r9aet6/repo && git diff
+
+<details>
+<summary>14 lines</summary>
+
+```diff
+diff --git a/more_itertools/recipes.py b/more_itertools/recipes.py
+index f8c7d3a..650e25c 100644
+--- a/more_itertools/recipes.py
++++ b/more_itertools/recipes.py
+@@ -533,8 +533,8 @@ def unique_justseen(iterable, key=None, with_count=False):
+     """
+     groups = groupby(iterable, key)
+     if with_count:
+-        return ((k, sum(1 for _ in g)) for k, g in groups)
+-    return map(itemgetter(0), groups)
++        return ((next(g), 1 + sum(1 for _ in g)) for k, g in groups)
++    return map(next, map(itemgetter(1), groups))
+ 
+ 
+ def unique(iterable, key=None, reverse=False):
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 3s</sub>
+
+### 💬 Copilot
+
+**Root cause**: `groupby(iterable, key)` yields `(key_value, group)` tuples. The old code used `itemgetter(0)` (getting `k`, the key value) instead of getting the first original element from the group. When `key=str.lower`, this returned lowercased values instead of originals.
+
+**Fix**:
+- Non-count path: `map(next, map(itemgetter(1), groups))` — gets the first *original* element from each group
+- Count path: `next(g)` yields the first original element, then `1 + sum(1 for _ in g)` correctly counts all elements (adding 1 for the consumed first element)
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
