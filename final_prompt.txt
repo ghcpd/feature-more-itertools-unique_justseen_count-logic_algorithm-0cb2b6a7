@@ -1,0 +1,52 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: more-itertools/more-itertools
+- Local repo: /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_goldeneye_5v3qcq40/repo  (read & edit files here)
+- Docker container: bugbash-a59220e7  (test here, repo mounted at /repo)
+
+## Problem Statement
+## unique_justseen returns lowercased values instead of originals after latest update
+
+Hi, I just updated to the latest version of more-itertools and I'm getting really weird behavior with `unique_justseen`. When I use it with a case-insensitive comparison, the output comes back all lowercase instead of preserving the original casing of the input.
+
+For example, I have a list of mixed-case strings like `['Alpha', 'alpha', 'BETA', 'beta', 'Gamma']` and I want to remove consecutive case-insensitive duplicates. Before the update, I'd get back the first occurrence with its original casing — like `['Alpha', 'BETA', 'Gamma']`. Now I'm getting back `['alpha', 'beta', 'gamma']` which is completely wrong for my use case.
+
+This is breaking my data pipeline because downstream code expects the original strings (we use them as display names and dictionary keys). The whole thing worked perfectly on the previous version.
+
+I'm running Python 3.12 on Ubuntu 22.04. I tried reinstalling from scratch thinking maybe it was a caching issue or something with my virtual environment, but same result.
+
+It only seems to happen when I pass a comparison function — without one, everything works fine. So plain deduplication still works, just not case-insensitive (or any custom comparison really).
+
+I wonder if maybe something changed in how Python's itertools handles grouping under the hood? Or maybe a dependency got updated that changed some behavior? Not sure what could cause this.
+
+This is kind of a showstopper for us since we rely heavily on deduplication with custom comparisons throughout our codebase. Would really appreciate a fix!
+
+## Setup (if needed)
+```bash
+docker exec bugbash-a59220e7 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_goldeneye_5v3qcq40/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-a59220e7 bash -c "cd /repo && python3 -m pytest tests/test_more.py::ClassifyUniqueTests::test_vs_unique_justseen_key tests/test_recipes.py::UniqueJustseenTests::test_custom_key tests/test_recipes.py::UniqueTests::test_key tests/test_recipes.py::UniqueTests::test_reverse -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_goldeneye_5v3qcq40/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_goldeneye_5v3qcq40/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-a59220e7 bash -c "cd /repo && python3 -m pytest tests/test_more.py::ClassifyUniqueTests::test_vs_unique_justseen_key tests/test_recipes.py::UniqueJustseenTests::test_custom_key tests/test_recipes.py::UniqueTests::test_key tests/test_recipes.py::UniqueTests::test_reverse -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-0cb2b6a7_goldeneye_5v3qcq40/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
